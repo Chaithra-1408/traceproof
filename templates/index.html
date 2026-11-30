@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TraceProof – The Truth Behind Digital Evidence</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/animations.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="logo-area">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <h1>TRACEPROOF</h1>
+        <span>Digital Evidence Blockchain Ledger</span>
+      </div>
+    </div>
+
+    <!-- Global Chain Health Indicator -->
+    <div id="global-health-pill" class="health-pill" title="Real-time cryptographic chain integrity status">
+      <div class="status-dot"></div>
+      <span id="global-health-text">LEDGER: VERIFYING...</span>
+    </div>
+
+    <!-- Active Simulated User Role Widget -->
+    <div class="user-role-widget">
+      <div id="nav-user-avatar" class="role-avatar">🕵️</div>
+      <div class="role-info">
+        <div id="nav-user-name" class="role-name">Det. Marcus Vance</div>
+        <div id="nav-user-badge" class="role-badge">INV-78401 • Forensic Investigator</div>
+      </div>
+      <button id="btn-open-role-modal" class="btn-switch-role" title="Switch simulated actor role">
+        Switch Role ▾
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="nav-section-title">Investigation Platform</div>
+      <a class="nav-item active" data-view="dashboard">
+        <span class="icon">📊</span>
+        <span>Command Dashboard</span>
+      </a>
+      <a class="nav-item" data-view="evidence">
+        <span class="icon">📥</span>
+        <span>Evidence Registry</span>
+      </a>
+      <a class="nav-item" data-view="blockchain">
+        <span class="icon">⛓️</span>
+        <span>Blockchain Explorer</span>
+      </a>
+      <a class="nav-item" data-view="custody">
+        <span class="icon">🤝</span>
+        <span>Chain of Custody</span>
+      </a>
+      <a class="nav-item" data-view="verifier">
+        <span class="icon">🔬</span>
+        <span>Evidence Verifier</span>
+      </a>
+
+      <div class="nav-section-title">Forensic Research & Testing</div>
+      <a class="nav-item" data-view="attack-lab">
+        <span class="icon">⚡</span>
+        <span>Attack Simulation Lab</span>
+      </a>
+      <a class="nav-item" data-view="cases">
+        <span class="icon">📁</span>
+        <span>Case Dossiers</span>
+      </a>
+      <a class="nav-item" data-view="audit-logs">
+        <span class="icon">📜</span>
+        <span>Audit Logs & Rules</span>
+      </a>
+    </aside>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: DASHBOARD -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Forensic Command Dashboard</h2>
+            <p>Live status of digital evidence integrity, chain of custody, and cryptographic blocks.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-sm" onclick="loadDashboard()">🔄 Refresh</button>
+            <button class="btn btn-primary btn-sm" onclick="switchView('evidence')">➕ Register Evidence</button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Evidence Files</span>
+              <span class="stat-icon">📦</span>
+            </div>
+            <div id="stat-total-evidence" class="stat-value">0</div>
+            <div class="stat-footer">Total registered digital artifacts</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Ledger Blocks</span>
+              <span class="stat-icon">⛓️</span>
+            </div>
+            <div id="stat-total-blocks" class="stat-value" style="color: var(--primary);">0</div>
+            <div class="stat-footer">Cryptographic PoW blocks mined</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Verified Authentic</span>
+              <span class="stat-icon">🛡️</span>
+            </div>
+            <div id="stat-verified" class="stat-value" style="color: #34d399;">0</div>
+            <div class="stat-footer">Hashes matching on-chain roots</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Tampered Evidence</span>
+              <span class="stat-icon">🚨</span>
+            </div>
+            <div id="stat-tampered" class="stat-value" style="color: #f87171;">0</div>
+            <div class="stat-footer">Hash mismatches detected</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Custody Transfers</span>
+              <span class="stat-icon">🤝</span>
+            </div>
+            <div id="stat-transfers" class="stat-value" style="color: #38bdf8;">0</div>
+            <div class="stat-footer">Smart contract handovers</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">Investigators</span>
+              <span class="stat-icon">🕵️</span>
+            </div>
+            <div id="stat-investigators" class="stat-value">0</div>
+            <div class="stat-footer">Active forensic stakeholders</div>
+          </div>
+        </div>
+
+        <!-- Two Column Status Section -->
+        <div class="grid-2">
+          <!-- Blockchain Status Summary Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>⛓️</span> Blockchain Network Status</div>
+              <button class="btn btn-secondary btn-sm" onclick="switchView('blockchain')">Explorer ➔</button>
+            </div>
+            <table class="cyber-table">
+              <tr>
+                <td style="color: var(--text-muted);">Chain Health</td>
+                <td id="dash-chain-health"><span class="badge badge-verified">Validating...</span></td>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Consensus Engine</td>
+                <td id="dash-chain-difficulty">Proof-of-Work (Difficulty 2)</td>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Hash Function</td>
+                <td><code style="color: var(--accent-cyan);">SHA-256 (NIST FIPS 180-4)</code></td>
+              </tr>
+              <tr>
+                <td style="color: var(--text-muted);">Latest Block Hash</td>
+                <td id="dash-latest-hash"><span class="hash-pill">Loading...</span></td>
+              </tr>
+            </table>
+
+            <div style="margin-top: 1.25rem;">
+              <h4 style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.6rem;">Evidence Category Distribution</h4>
+              <div id="dash-categories-container">Loading breakdown...</div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📜</span> Recent Investigation Activity</div>
+              <button class="btn btn-secondary btn-sm" onclick="switchView('audit-logs')">View All</button>
+            </div>
+            <div id="dash-activity-feed" style="max-height: 380px; overflow-y: auto;">
+              Loading activities...
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest Evidence Catalog Preview -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>📂</span> Latest Evidence Registrations</div>
+            <button class="btn btn-secondary btn-sm" onclick="switchView('evidence')">Full Registry ➔</button>
+          </div>
+          <div class="table-responsive">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Evidence ID</th>
+                  <th>Title & Filename</th>
+                  <th>Cryptographic SHA-256 Digest</th>
+                  <th>Current Custodian</th>
+                  <th>Integrity Status</th>
+                </tr>
+              </thead>
+              <tbody id="dash-latest-evidence-tbody">
+                <tr><td colspan="5" style="text-align: center;">Loading evidence...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: EVIDENCE REGISTRATION -->
+      <!-- ========================================================= -->
+      <section id="view-evidence" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Digital Evidence Registration</h2>
+            <p>Seize, hash, and anchor new digital evidence files onto the immutable blockchain ledger.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Upload Form -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📥</span> Evidence Seizure & Registration Form</div>
+            </div>
+
+            <form id="evidence-reg-form" onsubmit="submitEvidenceRegistration(event)">
+              <div class="form-group">
+                <label class="form-label">Digital Evidence File (Off-Chain Storage)</label>
+                <div id="reg-file-dropzone" class="file-dropzone">
+                  <div class="dropzone-icon">📁</div>
+                  <div class="dropzone-title">Click to browse or drag & drop evidence file</div>
+                  <div class="dropzone-subtitle">Supported: Disk images, memory dumps, PCAPs, logs, CCTV, documents</div>
+                </div>
+                <input type="file" id="reg-file-input" style="display: none;" required>
+                <div id="reg-file-preview" style="display: none; margin-top: 0.75rem;"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Evidence Title *</label>
+                <input type="text" id="reg-title" class="form-control" placeholder="e.g. Host Memory Dump - C2 Malware Infiltration" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Investigation Case *</label>
+                <select id="reg-case-id" class="form-control" required>
+                  <option value="">Loading cases...</option>
+                </select>
+              </div>
+
+              <div class="grid-2" style="gap: 1rem; margin-bottom: 1.25rem;">
+                <div>
+                  <label class="form-label">Evidence Category *</label>
+                  <select id="reg-category" class="form-control" required>
+                    <option value="disk_image">RAM / Disk Image (.raw, .img)</option>
+                    <option value="document">Document / Audit Log (.txt, .pdf, .csv)</option>
+                    <option value="network_pcap">Network Capture (.pcap, .cap)</option>
+                    <option value="image">Digital Image / CCTV (.jpg, .png)</option>
+                    <option value="audio">Audio Surveillance (.wav, .mp3)</option>
+                    <option value="other">Other Digital Artifact</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Submitter Role</label>
+                  <input type="text" class="form-control auto-submitter-role" readonly>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Forensic Description / Seizure Notes</label>
+                <textarea id="reg-description" class="form-control" placeholder="Describe acquisition location, host machine, seizing officer observations..."></textarea>
+              </div>
+
+              <div style="background: rgba(6,182,212,0.06); border: 1px solid rgba(6,182,212,0.2); padding: 0.75rem; border-radius: 8px; font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+                <strong>💡 Off-Chain / On-Chain Separation:</strong> The actual binary file is stored securely off-chain in encrypted local application storage. Its mathematical SHA-256 fingerprint and custody metadata are permanently registered on-chain in a new block.
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                ⛏️ Calculate SHA-256 & Mine Block
+              </button>
+            </form>
+          </div>
+
+          <!-- Role Permissions & Workflow Info -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>⚖️</span> Registration Smart Contract Rules</div>
+              </div>
+              <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                <p>Every evidence registration must pass the automated <strong>EvidenceRegistrationContract</strong>:</p>
+                <ul style="padding-left: 1.25rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                  <li><strong>RULE_REG_01:</strong> Submitter role must possess registration authorization (Citizens, Police, and Forensic Investigators may seize evidence; Court cannot manufacture evidence).</li>
+                  <li><strong>RULE_REG_02:</strong> File must compute to a valid 64-character SHA-256 cryptographic digest.</li>
+                  <li><strong>RULE_REG_03 (Anti-Collision):</strong> Evidence with duplicate SHA-256 hash is rejected to prevent re-registration under fake cases.</li>
+                  <li><strong>RULE_REG_04:</strong> Metadata completeness invariant requires descriptive identification.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><span>🛡️</span> Integrity Verification Promise</div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                Once mined, the file hash is bound to the block header via Merkle tree roots. Any future tampering with the physical file or database record will immediately fail cryptographic verification.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evidence Catalog Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>📚</span> Registered Evidence Repository</div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <input type="text" id="evidence-search-input" class="form-control" placeholder="Search ID, title, case..." style="width: 220px; padding: 0.35rem 0.65rem; font-size: 0.8rem;" oninput="filterEvidenceTable()">
+              <select id="evidence-status-filter" class="form-control" style="width: 140px; padding: 0.35rem 0.65rem; font-size: 0.8rem;" onchange="filterEvidenceTable()">
+                <option value="ALL">All Statuses</option>
+                <option value="VERIFIED">Verified Only</option>
+                <option value="TAMPERED">Tampered Only</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" onclick="loadAllRegisteredEvidenceTable()">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th>Evidence ID</th>
+                  <th>Title & File Details</th>
+                  <th>Category</th>
+                  <th>SHA-256 Digest</th>
+                  <th>Current Custodian</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="evidence-catalog-tbody">
+                <tr><td colspan="6" style="text-align: center;">Loading evidence archive...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: BLOCKCHAIN EXPLORER -->
+      <!-- ========================================================= -->
+      <section id="view-blockchain" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Blockchain Visualizer & Explorer</h2>
+            <p>Inspect interconnected cryptographic blocks, Merkle roots, proof-of-work nonces, and hash pointer links.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary btn-sm" onclick="runLiveChainValidation()">🛡️ Scan Chain Integrity</button>
+            <button class="btn btn-secondary btn-sm" onclick="loadBlockchainView()">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <!-- Validation Banner -->
+        <div id="bc-validation-banner" style="margin-bottom: 1.25rem;"></div>
+
+        <!-- Interactive Blocks Scroll -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>⛓️</span> Connected Blocks Chain</div>
+            <span id="bc-total-blocks-count" class="badge badge-info">0 Blocks Mined</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Horizontal chain flow: Click on any block card to inspect its internal transactions, Merkle tree root, and Proof-of-Work parameters.
+          </p>
+          <div id="blockchain-chain-container">
+            <div class="mining-spinner"></div>
+          </div>
+        </div>
+
+        <!-- Educational Explainer Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>💡</span> How Blockchain Protects Digital Evidence</div>
+          </div>
+          <div class="grid-2" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+            <div>
+              <h4 style="color: var(--primary); margin-bottom: 0.35rem;">Hash Pointers & Merkle Roots</h4>
+              <p>Each block stores the exact SHA-256 hash of its predecessor in <code>previous_hash</code>. Any alteration of past transaction records invalidates the Merkle root, altering the block hash and breaking the pointer in every downstream block.</p>
+            </div>
+            <div>
+              <h4 style="color: var(--primary); margin-bottom: 0.35rem;">Tamper Evidence Over Prevention</h4>
+              <p>Blockchain does not prevent an adversary from altering a hard drive, but it renders undetected alteration mathematically impossible. In court, evidence whose hash fails to match the blockchain is immediately rejected.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: CHAIN OF CUSTODY -->
+      <!-- ========================================================= -->
+      <section id="view-custody" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Chain of Custody Management</h2>
+            <p>Track formal transfers of digital evidence across cyber investigation stakeholders with smart contract validation.</p>
+          </div>
+        </div>
+
+        <!-- Evidence Selector Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🔍</span> Select Evidence File for Custody Inspection</div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <select id="custody-evidence-select" class="form-control">
+              <option value="">Loading registered evidence...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Evidence Active Custody Metadata -->
+        <div id="custody-meta-card" class="card"></div>
+
+        <!-- Visual Custody Timeline -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>📜</span> Chronological Chain of Custody Timeline</div>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Statutory workflow: Citizen ➔ Police Officer ➔ Forensic Investigator ➔ Forensic Laboratory ➔ Court / Verifier.
+          </p>
+          <div id="custody-timeline-container">
+            <p style="text-align: center; color: var(--text-muted);">Select an evidence item above to inspect its custody journey.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: EVIDENCE VERIFICATION LAB -->
+      <!-- ========================================================= -->
+      <section id="view-verifier" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Evidence Verification Lab</h2>
+            <p>Cryptographically verify digital evidence files against the immutable blockchain ledger to detect bit-level tampering.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Mode A: Re-upload candidate file -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📤</span> Mode A: Re-upload Candidate Evidence</div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Upload an evidence file from your computer to calculate its current SHA-256 hash and verify if it matches any on-chain registration.
+            </p>
+            <div id="verifier-dropzone" class="file-dropzone">
+              <div class="dropzone-icon">🔬</div>
+              <div class="dropzone-title">Drop candidate evidence file here</div>
+              <div class="dropzone-subtitle">Click to browse or drop file to initiate verification</div>
+            </div>
+            <input type="file" id="verifier-file-input" style="display: none;">
+          </div>
+
+          <!-- Mode B: Select registered evidence -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📂</span> Mode B: Verify Existing Evidence on Disk</div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Select an item from the repository. The server reads the current file bytes on disk, recalculates the SHA-256 digest, and compares it to the original block.
+            </p>
+            <div class="form-group">
+              <label class="form-label">Registered Evidence Dossier</label>
+              <select id="verifier-existing-select" class="form-control">
+                <option value="">Loading evidence...</option>
+              </select>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">
+              💡 Useful to test after modifying a file in the Attack Simulation Lab!
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Results Pane -->
+        <div id="verifier-results-container">
+          <div class="card" style="text-align: center; padding: 2.5rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--text-muted);">⚖️</div>
+            <h3 style="color: var(--text-primary); font-size: 1.1rem;">Awaiting Evidence Verification Request</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 480px; margin: 0.35rem auto 0;">
+              Upload a candidate file above or choose an existing evidence item to conduct live cryptographic comparison against the blockchain.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: ATTACK SIMULATION LAB -->
+      <!-- ========================================================= -->
+      <section id="view-attack-lab" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Attack Simulation Lab</h2>
+            <p>Interactive cybersecurity testing environment. Simulate real-world adversarial attacks and observe blockchain defensive responses.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-danger btn-sm" onclick="resetDemoEnvironment()">🔄 Reset All Demo Data</button>
+          </div>
+        </div>
+
+        <!-- SCENARIO A: File Tampering -->
+        <div class="scenario-card">
+          <div class="scenario-header">
+            <div>
+              <span class="scenario-tag">Scenario A</span>
+              <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-top: 0.3rem;">
+                Bit-Level Evidence File Tampering
+              </h3>
+            </div>
+            <span class="badge badge-tampered">Integrity Attack</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Simulate a rogue actor or hacker modifying bytes inside a stored evidence file (e.g., editing a memory dump or timestamp log). Observe how SHA-256 Avalanche Effect causes instant detection.
+          </p>
+
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">Target Evidence File</label>
+              <select id="attack-a-evidence-select" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">Malicious Payload to Inject</label>
+              <input type="text" id="attack-a-tamper-text" class="form-control" value=" [MALICIOUS_FORGERY_BYTE_INJECTION]">
+            </div>
+          </div>
+
+          <button class="btn btn-danger btn-sm" onclick="executeScenarioA()">
+            ⚡ Execute File Tampering Attack
+          </button>
+          <div id="attack-a-output"></div>
+        </div>
+
+        <!-- SCENARIO B: Unauthorized Evidence Transfer -->
+        <div class="scenario-card">
+          <div class="scenario-header">
+            <div>
+              <span class="scenario-tag">Scenario B</span>
+              <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-top: 0.3rem;">
+                Unauthorized Custody Transfer & Protocol Breach
+              </h3>
+            </div>
+            <span class="badge badge-warning">Access Control Attack</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Attempt an illegal evidence transfer bypassing statutory chain-of-custody protocols (e.g. an unauthorized citizen attempting to deliver seized forensic disk directly to a trial judge without police intake).
+          </p>
+
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div>
+              <label class="form-label">Target Evidence</label>
+              <select id="attack-b-evidence-select" class="form-control"></select>
+            </div>
+            <div class="grid-2" style="gap: 0.75rem;">
+              <div>
+                <label class="form-label">Illicit Sender Role</label>
+                <select id="attack-b-sender-role" class="form-control">
+                  <option value="Citizen / Evidence Submitter">Citizen / Evidence Submitter</option>
+                  <option value="Forensic Laboratory">Forensic Laboratory</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Unauthorized Receiver</label>
+                <select id="attack-b-receiver-role" class="form-control">
+                  <option value="Court / Evidence Verifier">Court / Evidence Verifier</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-warning btn-sm" onclick="executeScenarioB()">
+            🛡️ Attempt Unauthorized Transfer
+          </button>
+          <div id="attack-b-output"></div>
+        </div>
+
+        <!-- SCENARIO C: Blockchain Block Modification -->
+        <div class="scenario-card">
+          <div class="scenario-header">
+            <div>
+              <span class="scenario-tag">Scenario C</span>
+              <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-top: 0.3rem;">
+                Direct Blockchain Block Tampering (51% / Ledger Attack)
+              </h3>
+            </div>
+            <span class="badge badge-tampered">Ledger Corruption</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Directly alter transaction records inside a mined block in database storage without re-mining. Demonstrates how hash pointers break and invalidate all downstream blocks.
+          </p>
+
+          <div class="form-group" style="max-width: 400px; margin-bottom: 1rem;">
+            <label class="form-label">Target Block Index to Corrupt</label>
+            <select id="attack-c-block-select" class="form-control"></select>
+          </div>
+
+          <button class="btn btn-danger btn-sm" onclick="executeScenarioC()">
+            💥 Maliciously Alter Block Transactions
+          </button>
+          <div id="attack-c-output"></div>
+        </div>
+
+        <!-- SCENARIO D: Duplicate Evidence Submission -->
+        <div class="scenario-card">
+          <div class="scenario-header">
+            <div>
+              <span class="scenario-tag">Scenario D</span>
+              <h3 style="font-size: 1.15rem; color: var(--text-primary); margin-top: 0.3rem;">
+                Duplicate Evidence Re-submission Attack
+              </h3>
+            </div>
+            <span class="badge badge-info">Collision Attack</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Attempt to register an already-recorded evidence file under a different case name. Demonstrates how Smart Contract rule <code>RULE_REG_03</code> detects duplicate cryptographic digests.
+          </p>
+
+          <div class="form-group" style="max-width: 400px; margin-bottom: 1rem;">
+            <label class="form-label">Select Registered Evidence to Re-submit</label>
+            <select id="attack-d-evidence-select" class="form-control"></select>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" onclick="executeScenarioD()">
+            🔁 Test Duplicate Re-registration
+          </button>
+          <div id="attack-d-output"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 7: CASES & DOSSIERS -->
+      <!-- ========================================================= -->
+      <section id="view-cases" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Investigation Case Management</h2>
+            <p>Manage cybercrime cases, assign seized evidence, and generate comprehensive forensic reports.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary btn-sm" onclick="openNewCaseModal()">➕ Create New Case</button>
+            <button class="btn btn-secondary btn-sm" onclick="loadCasesView()">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <div id="cases-grid-container">
+          <div class="mining-spinner"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 8: AUDIT LOGS & RULES -->
+      <!-- ========================================================= -->
+      <section id="view-audit-logs" class="view-section">
+        <div class="page-header">
+          <div class="page-title">
+            <h2>Forensic Audit Log & Smart Contract Ledger</h2>
+            <p>Complete transparent event stream of every registration, transfer, verification, and security alert.</p>
+          </div>
+          <div class="header-actions">
+            <select id="audit-filter-severity" class="form-control" style="width: 140px; padding: 0.4rem;" onchange="loadAuditLogsView()">
+              <option value="ALL">All Severities</option>
+              <option value="INFO">INFO</option>
+              <option value="SUCCESS">SUCCESS</option>
+              <option value="WARNING">WARNING</option>
+              <option value="CRITICAL">CRITICAL</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" onclick="loadAuditLogsView()">🔄 Refresh</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="cyber-table">
+              <thead>
+                <tr>
+                  <th style="width: 130px;">Timestamp</th>
+                  <th style="width: 90px;">Severity</th>
+                  <th style="width: 160px;">Event Type</th>
+                  <th style="width: 200px;">Actor & Role</th>
+                  <th>Forensic Audit Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-table-tbody">
+                <tr><td colspan="5" style="text-align: center;">Loading audit logs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS -->
+  <!-- ========================================================= -->
+
+  <!-- 1. Role Switcher Modal -->
+  <div id="role-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Switch Simulated User Role</div>
+        <button class="btn-close btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Select a stakeholder role in the criminal justice lifecycle to simulate actions, permissions, and smart contract boundaries:
+        </p>
+        <div class="form-group">
+          <label class="form-label">Simulated Role</label>
+          <select id="modal-role-select" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Investigator / Actor Name</label>
+          <input type="text" id="modal-role-name" class="form-control">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-close-modal">Cancel</button>
+        <button id="btn-confirm-role-switch" class="btn btn-primary">Apply Role Switch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Custody Transfer Modal -->
+  <div id="custody-transfer-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Initiate Chain of Custody Transfer</div>
+        <button class="btn-close btn-close-modal">&times;</button>
+      </div>
+      <form onsubmit="submitCustodyTransfer(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Evidence ID</label>
+            <input type="text" id="transfer-evidence-id" class="form-control" readonly>
+          </div>
+
+          <div class="grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label class="form-label">Current Custodian (Sender)</label>
+              <input type="text" id="transfer-sender-name" class="form-control" readonly>
+            </div>
+            <div>
+              <label class="form-label">Sender Role</label>
+              <input type="text" id="transfer-sender-role" class="form-control" readonly>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label class="form-label">Receiving Legal Entity</label>
+              <input type="text" id="transfer-receiver-name" class="form-control" placeholder="e.g. Dr. Sarah Chen" required>
+            </div>
+            <div>
+              <label class="form-label">Receiver Role *</label>
+              <select id="transfer-receiver-role" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Statutory Reason for Transfer *</label>
+            <textarea id="transfer-reason" class="form-control" placeholder="e.g. Formal handover for forensic reverse engineering in air-gapped lab environment." required></textarea>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.3); border-radius: 6px; padding: 0.75rem; font-size: 0.78rem; color: var(--text-muted);">
+            ⚖️ <strong>Smart Contract Verification:</strong> Before mining a new block, the system automatically verifies the sender is the current custodian, checks the legal role pathway, and validates the file's current cryptographic hash.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">🤝 Validate & Mine Custody Block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Block Detail Modal -->
+  <div id="block-detail-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 780px;">
+      <div class="modal-header">
+        <div id="block-modal-title" class="modal-title">Block Details</div>
+        <button class="btn-close btn-close-modal">&times;</button>
+      </div>
+      <div id="block-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Case Dossier Modal -->
+  <div id="case-dossier-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 820px;">
+      <div class="modal-header">
+        <div id="case-dossier-title" class="modal-title">Case Dossier</div>
+        <button class="btn-close btn-close-modal">&times;</button>
+      </div>
+      <div id="case-dossier-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. New Case Modal -->
+  <div id="new-case-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Create New Investigation Case</div>
+        <button class="btn-close btn-close-modal">&times;</button>
+      </div>
+      <form id="new-case-form" onsubmit="submitNewCase(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Case Title *</label>
+            <input type="text" id="new-case-title" class="form-control" placeholder="e.g. Operation ShadowBit: Ransomware Strike" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Incident Type *</label>
+            <select id="new-case-type" class="form-control">
+              <option value="Ransomware & Cyber Extortion">Ransomware & Cyber Extortion</option>
+              <option value="Financial Cyber Fraud">Financial Cyber Fraud</option>
+              <option value="Unauthorized Network Intrusion">Unauthorized Network Intrusion</option>
+              <option value="Data Breach & IP Theft">Data Breach & IP Theft</option>
+              <option value="Identity Forgery & Phishing">Identity Forgery & Phishing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Case Summary & Scope</label>
+            <textarea id="new-case-desc" class="form-control" placeholder="Outline initial incident report, affected systems, preliminary leads..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">📁 Register Case</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Hub -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/blockchain_view.js"></script>
+  <script src="/static/js/custody.js"></script>
+  <script src="/static/js/verifier.js"></script>
+  <script src="/static/js/attack_lab.js"></script>
+  <script src="/static/js/cases.js"></script>
+</body>
+</html>

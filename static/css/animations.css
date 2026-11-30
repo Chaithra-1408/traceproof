@@ -1,0 +1,168 @@
+/* Extra Cyber Forensic Animations and Specialized Visuals */
+
+/* Mining Spinner Animation */
+.mining-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(0, 242, 254, 0.15);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+  margin: 1.5rem auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Glowing Border Pulse for Verified Items */
+.glow-verified {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+  border-color: rgba(16, 185, 129, 0.6) !important;
+}
+
+.glow-tampered {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  border-color: rgba(239, 68, 68, 0.8) !important;
+}
+
+/* Hash comparison diff highlighter */
+.hash-diff-display {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  padding: 0.85rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.char-diff {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+  font-weight: bold;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.char-match {
+  color: #10b981;
+}
+
+/* Scenario Action Card */
+.scenario-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: all 0.2s;
+}
+
+.scenario-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.scenario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.scenario-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent-cyan);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Smart Contract Rule Trace Box */
+.contract-trace-box {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid var(--accent-cyan);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.75rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.contract-trace-line {
+  padding: 0.2rem 0;
+}
+
+.contract-trace-line.pass {
+  color: #34d399;
+}
+
+.contract-trace-line.fail {
+  color: #f87171;
+  font-weight: bold;
+}
+
+/* Verification Result Big Card */
+.verification-result-banner {
+  padding: 1.75rem;
+  border-radius: 14px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.verification-result-banner.verified {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.verification-result-banner.tampered {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(153, 27, 27, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  animation: pulse-danger 2s infinite;
+}
+
+.verification-result-banner.unregistered {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(180, 83, 9, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.verification-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.verification-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.verification-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0.5rem auto 0;
+}
+
+/* Category progress bars */
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--primary));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}

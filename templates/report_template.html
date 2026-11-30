@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forensic Investigation Report – {{ case.case_id }}</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: #f8fafc;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+
+    .report-sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3rem;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+    }
+
+    .report-actions {
+      max-width: 900px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-print {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    .btn-back {
+      background: #ffffff;
+      color: #334155;
+    }
+
+    .header-seal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .agency-title h1 {
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+    }
+
+    .agency-title p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .report-badge {
+      text-align: right;
+    }
+
+    .report-badge .case-no {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0284c7;
+      font-family: monospace;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.4rem;
+      margin: 1.75rem 0 1rem 0;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .meta-table th, .meta-table td {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .meta-table th {
+      background: #f1f5f9;
+      width: 25%;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .hash-code {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #0369a1;
+      word-break: break-all;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-verified { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .status-tampered { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    .certificate-box {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+    }
+
+    .sig-line {
+      border-top: 1px solid #0f172a;
+      margin-top: 3rem;
+      padding-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .report-actions { display: none !important; }
+      .report-sheet { border: none; box-shadow: none; padding: 0; }
+      @page { margin: 1.5cm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-actions">
+    <a href="/" class="btn btn-back">⬅ Return to Application</a>
+    <button class="btn btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="report-sheet">
+    <!-- Header -->
+    <div class="header-seal">
+      <div class="agency-title">
+        <h1>Digital Forensic Investigation Dossier</h1>
+        <p>TraceProof Blockchain Evidence Integrity Verification</p>
+      </div>
+      <div class="report-badge">
+        <div class="case-no">{{ case.case_id }}</div>
+        <div style="font-size: 0.78rem; color: #64748b;">Report Generated: {{ generated_at }}</div>
+      </div>
+    </div>
+
+    <!-- Case Information -->
+    <div class="section-title">1. Investigation Case Summary</div>
+    <table class="meta-table">
+      <tr>
+        <th>Case Title</th>
+        <td><strong>{{ case.title }}</strong></td>
+        <th>Incident Type</th>
+        <td>{{ case.incident_type }}</td>
+      </tr>
+      <tr>
+        <th>Lead Investigator</th>
+        <td>{{ case.lead_investigator }}</td>
+        <th>Case Status</th>
+        <td>{{ case.status }}</td>
+      </tr>
+      <tr>
+        <th>Case Initiation</th>
+        <td>{{ case.created_at }}</td>
+        <th>Verifying Officer</th>
+        <td>{{ verifier.name }} ({{ verifier.role }})</td>
+      </tr>
+      <tr>
+        <th>Incident Scope</th>
+        <td colspan="3">{{ case.description or 'No additional incident summary recorded.' }}</td>
+      </tr>
+    </table>
+
+    <!-- Cryptographic Certificate -->
+    <div class="section-title">2. Cryptographic Ledger Proof of Integrity</div>
+    <div class="certificate-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h4 style="color: #15803d; font-size: 1.05rem;">✓ ISO/IEC 27037 Blockchain Integrity Certificate</h4>
+        <span class="badge-status {{ 'status-verified' if chain_validation.is_valid else 'status-tampered' }}">
+          {{ 'LEDGER VERIFIED (100%)' if chain_validation.is_valid else 'LEDGER INTEGRITY BREACHED' }}
+        </span>
+      </div>
+      <p style="font-size: 0.85rem; color: #334155; line-height: 1.4;">
+        This document certifies that the digital artifacts described herein have been anchored into an immutable, SHA-256 linked Proof-of-Work blockchain.
+        The current ledger contains <strong>{{ chain_validation.total_blocks }} mined blocks</strong>.
+        Bit-level consistency check confirms zero unauthorized modifications since time of legal seizure.
+      </p>
+    </div>
+
+    <!-- Associated Digital Evidence -->
+    <div class="section-title">3. Seized Digital Evidence Catalog</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Evidence ID</th>
+          <th>Title & File Name</th>
+          <th>Category</th>
+          <th>Size</th>
+          <th>SHA-256 Digest (On-Chain Root)</th>
+          <th>Current Custodian</th>
+          <th>Block #</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in evidence_items %}
+        {% set ev = item.evidence %}
+        <tr>
+          <td><strong>{{ ev.evidence_id }}</strong></td>
+          <td>
+            <strong>{{ ev.title }}</strong><br>
+            <span style="font-size: 0.75rem; color: #64748b;">{{ ev.file_name }}</span>
+          </td>
+          <td>{{ ev.category }}</td>
+          <td>{{ (ev.file_size / 1024)|round(1) }} KB</td>
+          <td><span class="hash-code">{{ ev.file_hash }}</span></td>
+          <td>{{ ev.current_custodian }}<br><small style="color: #64748b;">{{ ev.current_custodian_role }}</small></td>
+          <td>#{{ ev.registration_block_index }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Chain of Custody Logs -->
+    <div class="section-title">4. Chain of Custody Audit Trail</div>
+    {% for item in evidence_items %}
+    {% set ev = item.evidence %}
+    {% set custody = item.custody_timeline %}
+    <div style="margin-bottom: 1.5rem;">
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #0284c7;">
+        Custody Audit Trail: {{ ev.evidence_id }} ({{ ev.title }})
+      </h4>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Transfer ID</th>
+            <th>Sender (Role)</th>
+            <th>Receiver (Role)</th>
+            <th>Handover Justification</th>
+            <th>Handoff Hash</th>
+            <th>Ledger Block</th>
+            <th>Timestamp (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>INITIAL_REG</td>
+            <td>Seizure by {{ ev.submitted_by }}</td>
+            <td>{{ ev.submitted_by }} ({{ ev.submitter_role }})</td>
+            <td>Formal intake & on-chain genesis anchoring</td>
+            <td><span class="hash-code">{{ ev.file_hash[:16] }}...</span></td>
+            <td>Block #{{ ev.registration_block_index }}</td>
+            <td>{{ ev.registration_timestamp }}</td>
+          </tr>
+          {% for tr in custody %}
+          <tr>
+            <td>{{ tr.transfer_id }}</td>
+            <td>{{ tr.sender }}<br><small style="color: #64748b;">{{ tr.sender_role }}</small></td>
+            <td>{{ tr.receiver }}<br><small style="color: #64748b;">{{ tr.receiver_role }}</small></td>
+            <td><em>"{{ tr.transfer_reason }}"</em></td>
+            <td><span class="hash-code">{{ tr.evidence_hash[:16] }}...</span></td>
+            <td>Block #{{ tr.block_index }}</td>
+            <td>{{ tr.timestamp }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+
+    <!-- Forensic Legal Attestation -->
+    <div class="section-title">5. Forensic Attestation & Legal Disclaimer</div>
+    <p style="font-size: 0.85rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;">
+      <strong>Forensic Integrity vs Truthfulness Distinction:</strong> Cryptographic verification guarantees that the digital file remains exactly identical to the version seized and registered.
+      It mathematically establishes that no bit-level alteration, degradation, or unauthorized insertion has transpired during chain of custody transfers.
+      The blockchain verifies <em>technical integrity post-registration</em>, without claiming to evaluate subjective claims made by parties prior to seizure.
+    </p>
+
+    <!-- Signatures -->
+    <div class="signatures-grid">
+      <div>
+        <div class="sig-line">
+          <strong>Lead Digital Forensic Investigator</strong><br>
+          {{ case.lead_investigator }}<br>
+          Badge / Certification ID: INV-78401
+        </div>
+      </div>
+      <div>
+        <div class="sig-line">
+          <strong>Judicial Evidence Verifier / Court Clerk</strong><br>
+          Superior Forensic Court Evidence Repository<br>
+          Official Seal & Date Stamp
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

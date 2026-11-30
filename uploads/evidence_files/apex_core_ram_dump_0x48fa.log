@@ -1,0 +1,7 @@
+=== APEX FINANCIAL FORENSIC RAM ARTIFACT ===
+Timestamp: 2026-02-14T03:14:09Z
+Host: PROD-SRV-CORE-04
+Process: 0x48FA powershell.exe -Enc JABjAGwAaQBlAG4AdAAg... [C2 Beacon Active]
+Connection: 198.51.100.44:443 -> ESTABLISHED
+Injected DLL: vault_stealer.dll at 0x7FFA21B30000
+Memory Segment Dump Status: SHA-256 Checksum Verified Authentic
